@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.academyflow.controllers.StudentController">
+    <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
+
+    <TableView fx:id="studentTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Full Name" prefWidth="200" />
+            <TableColumn fx:id="phoneColumn" text="Parent Phone" prefWidth="150" />
+            <TableColumn fx:id="gradeColumn" text="Grade" prefWidth="100" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="nameField" promptText="Full Name" styleClass="modern-textfield" />
+        <TextField fx:id="phoneField" promptText="Phone" styleClass="modern-textfield" />
+        <TextField fx:id="gradeField" promptText="Grade" styleClass="modern-textfield" />
+        <Button text="Add Student" onAction="#handleAdd" styleClass="login-button" />
+        <Button text="Delete" onAction="#handleDelete" style="-fx-background-color: #dc3545;" styleClass="login-button" />
+    </HBox>
+</VBox>
