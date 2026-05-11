@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.academyflow.controllers.GroupController" style="-fx-background-color: transparent;">
+    <padding><Insets top="10" left="0" right="0" bottom="10"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <VBox>
+            <Label text="Group Management" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;" />
+            <Label text="Organize subjects, teachers, and rooms" style="-fx-text-fill: #94a3b8; -fx-font-size: 12;" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <TextField fx:id="searchField" promptText="Search groups..." styleClass="modern-textfield" prefWidth="250" />
+            <Button styleClass="login-button" style="-fx-padding: 8 15;">
+                <graphic><FontIcon iconLiteral="fas-search" iconColor="white" iconSize="14"/></graphic>
+            </Button>
+        </HBox>
+    </HBox>
+
+    <TableView fx:id="groupTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Group Name" prefWidth="200" />
+            <TableColumn fx:id="teacherColumn" text="Teacher ID" prefWidth="120" />
+            <TableColumn fx:id="roomColumn" text="Room ID" prefWidth="120" />
+            <TableColumn fx:id="scheduleColumn" text="Schedule" prefWidth="180" />
+            <TableColumn fx:id="priceColumn" text="Monthly Price" prefWidth="120" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+
+    <VBox spacing="15" styleClass="stats-card">
+        <Label text="Create New Group" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+        <GridPane hgap="15" vgap="10">
+            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Group Name" styleClass="field-label" />
+                <TextField fx:id="nameField" promptText="e.g. Advanced Math" styleClass="modern-textfield" />
+            </VBox>
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Schedule" styleClass="field-label" />
+                <TextField fx:id="scheduleField" promptText="e.g. Mon, Wed 4PM" styleClass="modern-textfield" />
+            </VBox>
+            <VBox GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="Monthly Price" styleClass="field-label" />
+                <TextField fx:id="priceField" promptText="e.g. 150.00" styleClass="modern-textfield" />
+            </VBox>
+            
+            <HBox spacing="15" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="3" alignment="CENTER_RIGHT">
+                <Button text="Create Group" onAction="#handleCreate" styleClass="login-button">
+                    <graphic><FontIcon iconLiteral="fas-plus" iconColor="white" iconSize="14"/></graphic>
+                </Button>
+                <Button text="Delete Selected" onAction="#handleDelete" styleClass="login-button" style="-fx-background-color: #ef4444; -fx-border-color: #ef4444;">
+                    <graphic><FontIcon iconLiteral="fas-trash" iconColor="white" iconSize="14"/></graphic>
+                </Button>
+            </HBox>
+        </GridPane>
+    </VBox>
+</VBox>

@@ -1,0 +1,179 @@
+/* Premium Dark ERP Style - Academy Flow */
+:root {
+    -fx-primary: #3b82f6;
+    -fx-primary-dark: #2563eb;
+    -fx-bg-deep: #0f172a;
+    -fx-bg-surface: rgba(30, 41, 59, 0.7);
+    -fx-text-main: #f8fafc;
+    -fx-text-muted: #94a3b8;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+}
+
+.root {
+    -fx-base: #0f172a;
+    -fx-accent: -fx-primary;
+    -fx-focus-color: -fx-primary;
+    -fx-control-inner-background: #1e293b;
+    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Glassmorphism Container */
+.glass-pane {
+    -fx-background-color: -fx-bg-surface;
+    -fx-background-radius: 15;
+    -fx-border-color: -fx-border-color;
+    -fx-border-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 20, 0, 0, 10);
+}
+
+/* Login Screen */
+.login-container {
+    -fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);
+}
+
+.login-card {
+    -fx-background-color: rgba(30, 41, 59, 0.8);
+    -fx-background-radius: 20;
+    -fx-padding: 40;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 20;
+}
+
+.login-title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.5), 10, 0, 0, 0);
+}
+
+.login-subtitle {
+    -fx-font-size: 16px;
+    -fx-fill: -fx-text-muted;
+}
+
+.modern-textfield {
+    -fx-background-color: rgba(15, 23, 42, 0.6);
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 8;
+    -fx-prompt-text-fill: #64748b;
+}
+
+.modern-textfield:focused {
+    -fx-border-color: -fx-primary;
+    -fx-background-color: rgba(15, 23, 42, 0.8);
+}
+
+.login-button {
+    -fx-background-color: linear-gradient(to bottom, -fx-primary, -fx-primary-dark);
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 30;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 130, 246, 0.3), 10, 0, 0, 4);
+}
+
+.login-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #60a5fa, -fx-primary);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #020617;
+    -fx-pref-width: 260;
+    -fx-padding: 20 0;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-muted;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 24;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-background-radius: 0 25 25 0;
+    -fx-margin: 2 0;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(59, 130, 246, 0.1);
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: -fx-primary;
+    -fx-text-fill: white;
+}
+
+/* Stats Cards */
+.stats-card {
+    -fx-background-color: -fx-bg-surface;
+    -fx-background-radius: 16;
+    -fx-padding: 24;
+    -fx-border-color: -fx-border-color;
+    -fx-border-radius: 16;
+}
+
+.stats-label {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-transform: uppercase;
+}
+
+.stats-value {
+    -fx-text-fill: white;
+    -fx-font-size: 28px;
+    -fx-font-weight: 800;
+    -fx-padding: 5 0 0 0;
+}
+
+/* TableView Styling */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-border-color;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: rgba(30, 41, 59, 0.5);
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 45;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-border-color;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: rgba(255, 255, 255, 0.02);
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: rgba(59, 130, 246, 0.2);
+}
+
+.table-view .virtual-flow .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
