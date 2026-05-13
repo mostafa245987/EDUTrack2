@@ -32,11 +32,8 @@
         <Button text=" Payments" onAction="#showPayments" styleClass="nav-button" maxWidth="Infinity">
             <graphic><FontIcon iconLiteral="fas-money-bill-wave" iconColor="#94a3b8" iconSize="18"/></graphic>
         </Button>
-        <Button text=" Attendance" styleClass="nav-button" maxWidth="Infinity">
+        <Button text=" Attendance" onAction="#showAttendance" styleClass="nav-button" maxWidth="Infinity">
             <graphic><FontIcon iconLiteral="fas-calendar-check" iconColor="#94a3b8" iconSize="18"/></graphic>
-        </Button>
-        <Button text=" Rooms" styleClass="nav-button" maxWidth="Infinity">
-            <graphic><FontIcon iconLiteral="fas-door-open" iconColor="#94a3b8" iconSize="18"/></graphic>
         </Button>
         
         <Region VBox.vgrow="ALWAYS" />
@@ -62,6 +59,7 @@
             </VBox>
             <Region HBox.hgrow="ALWAYS" />
             <HBox spacing="15" alignment="CENTER">
+                 <Button text="Refresh" onAction="#handleRefresh" styleClass="login-button" style="-fx-background-color: #3b82f6; -fx-font-size: 12;" />
                  <Button style="-fx-background-color: transparent; -fx-cursor: hand;">
                      <graphic><FontIcon iconLiteral="fas-bell" iconColor="#94a3b8" iconSize="18"/></graphic>
                  </Button>
@@ -94,7 +92,7 @@
                         <Region HBox.hgrow="ALWAYS" />
                         <FontIcon iconLiteral="fas-users" iconColor="#8b5cf6" iconSize="20" opacity="0.5" />
                     </HBox>
-                    <Label text="42" styleClass="stats-value" />
+                    <Label fx:id="activeGroupsLabel" text="42" styleClass="stats-value" />
                     <Label text="8 groups in session now" style="-fx-text-fill: #8b5cf6; -fx-font-size: 11;" />
                 </VBox>
 

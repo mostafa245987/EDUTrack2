@@ -27,4 +27,16 @@ public class GroupService {
     public boolean deleteGroup(int id) {
         return groupDAO.delete(id);
     }
+
+    public ObservableList<com.academyflow.models.Student> getStudentsInGroup(int groupId) {
+        return FXCollections.observableArrayList(groupDAO.getStudentsInGroup(groupId));
+    }
+
+    public boolean addStudentToGroup(int studentId, int groupId) {
+        return groupDAO.addStudentToGroup(studentId, groupId);
+    }
+
+    public boolean removeStudentFromGroup(int studentId, int groupId) {
+        return groupDAO.removeStudentFromGroup(studentId, groupId);
+    }
 }

@@ -28,26 +28,14 @@ CREATE TABLE IF NOT EXISTS teachers (
     phone TEXT
 );
 
--- Rooms Table
-CREATE TABLE IF NOT EXISTS rooms (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    room_code TEXT NOT NULL UNIQUE,
-    building TEXT,
-    floor INTEGER,
-    capacity INTEGER,
-    type TEXT CHECK(type IN ('LECTURE_HALL', 'SECTION_ROOM', 'LAB', 'MEETING_ROOM')) NOT NULL
-);
-
 -- Groups Table
 CREATE TABLE IF NOT EXISTS groups_table (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     teacher_id INTEGER,
-    room_id INTEGER,
     schedule TEXT,
     price REAL,
-    FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE SET NULL,
-    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE SET NULL
+    FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE SET NULL
 );
 
 -- Student Groups (Many-to-Many)

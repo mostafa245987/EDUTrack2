@@ -36,6 +36,29 @@ public class LoginController {
         }
     }
 
+    @FXML
+    public void handleSignUp() {
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+
+        if (username == null || username.trim().isEmpty() || password == null || password.trim().isEmpty()) {
+            errorLabel.setText("Username and password cannot be empty");
+            return;
+        }
+
+        try {
+            if (authService.signUp(username, password)) {
+                System.out.println("Registration successful. Loading dashboard...");
+                loadMainDashboard();
+            } else {
+                errorLabel.setText("Username already exists");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert("Sign Up Error", "An unexpected error occurred during sign up: " + e.getMessage());
+        }
+    }
+
     private void loadMainDashboard() {
         try {
             String fxmlPath = "/fxml/dashboard.fxml";

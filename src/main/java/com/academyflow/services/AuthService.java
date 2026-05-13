@@ -32,6 +32,21 @@ public class AuthService {
         return false;
     }
 
+    public boolean signUp(String username, String password) {
+        System.out.println("AuthService: Attempting to sign up " + username);
+        if (userDAO.findByUsername(username).isPresent()) {
+            System.out.println("AuthService: Username already exists.");
+            return false;
+        }
+        User newUser = new User(0, username, password, com.academyflow.enums.UserRole.ADMIN);
+        if (userDAO.save(newUser)) {
+            System.out.println("AuthService: User registered successfully. Setting session.");
+            SessionManager.setCurrentUser(userDAO.findByUsername(username).get());
+            return true;
+        }
+        return false;
+    }
+
     public void logout() {
         SessionManager.clearSession();
     }

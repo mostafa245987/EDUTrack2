@@ -25,6 +25,7 @@
 
     <TableView fx:id="studentTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
         <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50" />
             <TableColumn fx:id="nameColumn" text="Full Name" prefWidth="250" />
             <TableColumn fx:id="phoneColumn" text="Parent Phone" prefWidth="180" />
             <TableColumn fx:id="gradeColumn" text="Grade" prefWidth="120" />

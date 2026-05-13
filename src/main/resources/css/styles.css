@@ -1,41 +1,38 @@
 /* Premium Dark ERP Style - Academy Flow */
-:root {
-    -fx-primary: #3b82f6;
-    -fx-primary-dark: #2563eb;
-    -fx-bg-deep: #0f172a;
-    -fx-bg-surface: rgba(30, 41, 59, 0.7);
-    -fx-text-main: #f8fafc;
-    -fx-text-muted: #94a3b8;
-    -fx-border-color: rgba(255, 255, 255, 0.1);
-}
-
 .root {
+    -fx-primary: #8fbcbb;
+    -fx-primary-dark: #88c0d0;
+    -fx-bg-deep: #2e3440;
+    -fx-bg-surface: rgba(59, 66, 82, 0.8);
+    -fx-text-main: #eceff4;
+    -fx-text-muted: #d8dee9;
+    -fx-custom-border: rgba(236, 239, 244, 0.1);
     -fx-base: #0f172a;
     -fx-accent: -fx-primary;
     -fx-focus-color: -fx-primary;
     -fx-control-inner-background: #1e293b;
-    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+    -fx-font-family: "Inter";
 }
 
 /* Glassmorphism Container */
 .glass-pane {
     -fx-background-color: -fx-bg-surface;
     -fx-background-radius: 15;
-    -fx-border-color: -fx-border-color;
+    -fx-border-color: -fx-custom-border;
     -fx-border-radius: 15;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 20, 0, 0, 10);
 }
 
 /* Login Screen */
 .login-container {
-    -fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);
+    -fx-background-color: linear-gradient(to bottom right, #2e3440, #3b4252);
 }
 
 .login-card {
-    -fx-background-color: rgba(30, 41, 59, 0.8);
+    -fx-background-color: rgba(59, 66, 82, 0.85);
     -fx-background-radius: 20;
     -fx-padding: 40;
-    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-color: rgba(236, 239, 244, 0.1);
     -fx-border-radius: 20;
 }
 
@@ -78,14 +75,14 @@
 }
 
 .login-button:hover {
-    -fx-background-color: linear-gradient(to bottom, #60a5fa, -fx-primary);
+    -fx-background-color: linear-gradient(to bottom, #a3be8c, -fx-primary);
     -fx-scale-x: 1.02;
     -fx-scale-y: 1.02;
 }
 
 /* Sidebar */
 .sidebar {
-    -fx-background-color: #020617;
+    -fx-background-color: #242933;
     -fx-pref-width: 260;
     -fx-padding: 20 0;
 }
@@ -99,7 +96,6 @@
     -fx-font-weight: 500;
     -fx-cursor: hand;
     -fx-background-radius: 0 25 25 0;
-    -fx-margin: 2 0;
 }
 
 .nav-button:hover {
@@ -117,7 +113,7 @@
     -fx-background-color: -fx-bg-surface;
     -fx-background-radius: 16;
     -fx-padding: 24;
-    -fx-border-color: -fx-border-color;
+    -fx-border-color: -fx-custom-border;
     -fx-border-radius: 16;
 }
 
@@ -125,7 +121,6 @@
     -fx-text-fill: -fx-text-muted;
     -fx-font-size: 14px;
     -fx-font-weight: 600;
-    -fx-text-transform: uppercase;
 }
 
 .stats-value {
@@ -138,14 +133,14 @@
 /* TableView Styling */
 .table-view {
     -fx-background-color: transparent;
-    -fx-border-color: -fx-border-color;
+    -fx-border-color: -fx-custom-border;
     -fx-border-radius: 12;
     -fx-background-radius: 12;
     -fx-padding: 0;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: rgba(30, 41, 59, 0.5);
+    -fx-background-color: rgba(59, 66, 82, 0.5);
     -fx-background-radius: 12 12 0 0;
 }
 
@@ -161,7 +156,7 @@
 
 .table-row-cell {
     -fx-background-color: transparent;
-    -fx-border-color: -fx-border-color;
+    -fx-border-color: -fx-custom-border;
     -fx-border-width: 0 0 1 0;
     -fx-padding: 10;
 }
@@ -171,7 +166,11 @@
 }
 
 .table-row-cell:filled:selected {
-    -fx-background-color: rgba(59, 130, 246, 0.2);
+    -fx-background-color: rgba(143, 188, 187, 0.2);
+}
+
+.table-view .table-cell {
+    -fx-text-fill: white;
 }
 
 .table-view .virtual-flow .scroll-bar:vertical {

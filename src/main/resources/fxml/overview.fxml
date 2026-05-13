@@ -16,7 +16,7 @@
                 <FontIcon iconLiteral="fas-chart-area" iconColor="#3b82f6" iconSize="18" />
                 <Label text="Revenue Flow (Last 6 Months)" style="-fx-text-fill: white; -fx-font-weight: bold;" />
             </HBox>
-            <LineChart fx:id="revenueChart" legendVisible="false" style="-fx-background-color: transparent;" verticalGridLinesVisible="false">
+            <LineChart fx:id="revenueChart" legendVisible="false" animated="false" style="-fx-background-color: transparent;" verticalGridLinesVisible="false">
                 <xAxis><CategoryAxis tickLabelFill="#94a3b8" /></xAxis>
                 <yAxis><NumberAxis tickLabelFill="#94a3b8" /></yAxis>
             </LineChart>
@@ -28,7 +28,7 @@
                 <FontIcon iconLiteral="fas-chart-bar" iconColor="#8b5cf6" iconSize="18" />
                 <Label text="Student Growth" style="-fx-text-fill: white; -fx-font-weight: bold;" />
             </HBox>
-            <BarChart fx:id="studentChart" legendVisible="false" style="-fx-background-color: transparent;" verticalGridLinesVisible="false">
+            <BarChart fx:id="studentChart" legendVisible="false" animated="false" style="-fx-background-color: transparent;" verticalGridLinesVisible="false">
                 <xAxis><CategoryAxis tickLabelFill="#94a3b8" /></xAxis>
                 <yAxis><NumberAxis tickLabelFill="#94a3b8" /></yAxis>
             </BarChart>
@@ -59,9 +59,9 @@
         <VBox styleClass="stats-card" HBox.hgrow="ALWAYS">
             <Label text="Quick Actions" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 0 0 15 0;" />
             <HBox spacing="15">
-                <Button text="New Student" styleClass="login-button" style="-fx-background-color: #3b82f6; -fx-font-size: 12;" />
-                <Button text="Record Payment" styleClass="login-button" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-font-size: 12;" />
-                <Button text="Export Report" styleClass="login-button" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-font-size: 12;" />
+                <Button text="New Student" onAction="#handleNewStudent" styleClass="login-button" style="-fx-background-color: #3b82f6; -fx-font-size: 12;" />
+                <Button text="Record Payment" onAction="#handleRecordPayment" styleClass="login-button" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-font-size: 12;" />
+                <Button text="Export Report" onAction="#handleExportReport" styleClass="login-button" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-font-size: 12;" />
             </HBox>
         </VBox>
     </HBox>

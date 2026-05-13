@@ -39,14 +39,46 @@ public class StudentDAO extends BaseDAO<Student> {
         return students;
     }
 
+    private int getNextAvailableId() {
+        try {
+            String checkOne = "SELECT id FROM students WHERE id = 1";
+            try (ResultSet rs1 = connection.createStatement().executeQuery(checkOne)) {
+                if (!rs1.next()) {
+                    return 1;
+                }
+            }
+            String sql = "SELECT MIN(t1.id + 1) AS next_id FROM students t1 LEFT JOIN students t2 ON t1.id + 1 = t2.id WHERE t2.id IS NULL";
+            try (Statement stmt = connection.createStatement();
+                 ResultSet rs = stmt.executeQuery(sql)) {
+                if (rs.next()) {
+                    int nextId = rs.getInt("next_id");
+                    if (nextId > 0) return nextId;
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return -1;
+    }
+
     @Override
     public boolean save(Student student) {
-        String sql = "INSERT INTO students (full_name, parent_phone, grade, join_date) VALUES (?, ?, ?, ?)";
+        int nextId = getNextAvailableId();
+        String sql;
+        if (nextId > 0) {
+            sql = "INSERT INTO students (id, full_name, parent_phone, grade, join_date) VALUES (?, ?, ?, ?, ?)";
+        } else {
+            sql = "INSERT INTO students (full_name, parent_phone, grade, join_date) VALUES (?, ?, ?, ?)";
+        }
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setString(1, student.getFullName());
-            pstmt.setString(2, student.getParentPhone());
-            pstmt.setString(3, student.getGrade());
-            pstmt.setString(4, student.getJoinDate().toString());
+            int paramIdx = 1;
+            if (nextId > 0) {
+                pstmt.setInt(paramIdx++, nextId);
+            }
+            pstmt.setString(paramIdx++, student.getFullName());
+            pstmt.setString(paramIdx++, student.getParentPhone());
+            pstmt.setString(paramIdx++, student.getGrade());
+            pstmt.setString(paramIdx++, student.getJoinDate().toString());
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();

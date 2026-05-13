@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.academyflow.controllers.AttendanceController" style="-fx-background-color: transparent;">
+    <padding><Insets top="10" left="0" right="0" bottom="10"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <VBox>
+            <Label text="Attendance Tracking" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;" />
+            <Label text="Mark attendance for groups and students" style="-fx-text-fill: #94a3b8; -fx-font-size: 12;" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <ComboBox fx:id="groupComboBox" promptText="Select Group" styleClass="modern-textfield" prefWidth="200" />
+            <DatePicker fx:id="datePicker" styleClass="modern-textfield" prefWidth="150" />
+            <Button text="Load" onAction="#handleLoadAttendance" styleClass="login-button" style="-fx-padding: 8 15;">
+                <graphic><FontIcon iconLiteral="fas-sync-alt" iconColor="white" iconSize="14"/></graphic>
+            </Button>
+        </HBox>
+    </HBox>
+
+    <VBox spacing="15" styleClass="stats-card" VBox.vgrow="ALWAYS">
+        <TableView fx:id="attendanceTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
+            <columns>
+                <TableColumn fx:id="studentNameColumn" text="Student Name" prefWidth="300" />
+                <TableColumn fx:id="statusColumn" text="Attendance Status" prefWidth="200" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+
+        <HBox alignment="CENTER_RIGHT" spacing="15">
+            <Button text="Save Attendance" onAction="#handleSaveAttendance" styleClass="login-button" style="-fx-background-color: #10b981; -fx-border-color: #10b981;">
+                <graphic><FontIcon iconLiteral="fas-save" iconColor="white" iconSize="14"/></graphic>
+            </Button>
+        </HBox>
+    </VBox>
+</VBox>

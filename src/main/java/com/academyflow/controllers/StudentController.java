@@ -10,6 +10,7 @@ import java.time.LocalDate;
 
 public class StudentController {
     @FXML private TableView<Student> studentTable;
+    @FXML private TableColumn<Student, Integer> idColumn;
     @FXML private TableColumn<Student, String> nameColumn;
     @FXML private TableColumn<Student, String> phoneColumn;
     @FXML private TableColumn<Student, String> gradeColumn;
@@ -24,6 +25,7 @@ public class StudentController {
 
     @FXML
     public void initialize() {
+        idColumn.setCellValueFactory(cellData -> cellData.getValue().idProperty().asObject());
         nameColumn.setCellValueFactory(cellData -> cellData.getValue().fullNameProperty());
         phoneColumn.setCellValueFactory(cellData -> cellData.getValue().parentPhoneProperty());
         gradeColumn.setCellValueFactory(cellData -> cellData.getValue().gradeProperty());

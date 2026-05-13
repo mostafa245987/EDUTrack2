@@ -20,6 +20,10 @@ public class FinanceService {
         return paymentDAO.save(payment);
     }
 
+    public boolean deletePayment(int id) {
+        return paymentDAO.delete(id);
+    }
+
     public double getTotalRevenue() {
         return paymentDAO.findAll().stream()
                 .filter(p -> p.getStatus().name().equals("PAID"))

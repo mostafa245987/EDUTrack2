@@ -14,12 +14,14 @@ import javafx.stage.Stage;
 
 public class DashboardController {
     @FXML private Label totalStudentsLabel;
+    @FXML private Label activeGroupsLabel;
     @FXML private Label revenueLabel;
     @FXML private Label usernameLabel;
     @FXML private StackPane contentArea;
 
     private final StudentService studentService = new StudentService();
     private final FinanceService financeService = new FinanceService();
+    private final com.academyflow.services.GroupService groupService = new com.academyflow.services.GroupService();
 
     @FXML
     public void initialize() {
@@ -35,15 +37,24 @@ public class DashboardController {
         }
     }
 
+    @FXML
+    public void handleRefresh() {
+        updateStats();
+    }
+
     private void updateStats() {
         // Run database calls in background to keep UI responsive
         new Thread(() -> {
             try {
                 int students = studentService.getAllStudents().size();
+                int groups = groupService.getAllGroups().size();
                 double revenue = financeService.getTotalRevenue();
                 
                 Platform.runLater(() -> {
                     totalStudentsLabel.setText(String.valueOf(students));
+                    if (activeGroupsLabel != null) {
+                        activeGroupsLabel.setText(String.valueOf(groups));
+                    }
                     revenueLabel.setText(String.format("$%.2f", revenue));
                 });
             } catch (Exception e) {
@@ -56,6 +67,7 @@ public class DashboardController {
     @FXML public void showStudents() { loadView("/fxml/students.fxml"); }
     @FXML public void showGroups() { loadView("/fxml/groups.fxml"); }
     @FXML public void showPayments() { loadView("/fxml/payments.fxml"); }
+    @FXML public void showAttendance() { loadView("/fxml/attendance.fxml"); }
 
     @FXML
     public void handleLogout() {

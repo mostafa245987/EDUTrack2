@@ -59,7 +59,10 @@
             </VBox>
         </VBox>
 
-        <Button text="Login to Dashboard" onAction="#handleLogin" styleClass="login-button" maxWidth="350" />
+        <HBox spacing="10.0" alignment="CENTER">
+            <Button text="Login" onAction="#handleLogin" styleClass="login-button" prefWidth="170" />
+            <Button text="Sign Up" onAction="#handleSignUp" styleClass="login-button" style="-fx-background-color: #10b981;" prefWidth="170" />
+        </HBox>
         
         <Label fx:id="errorLabel" textFill="#ff4444" style="-fx-font-size: 13px;" />
         

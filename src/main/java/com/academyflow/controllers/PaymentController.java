@@ -10,6 +10,10 @@ import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.time.LocalDate;
+import com.academyflow.models.Group;
+import com.academyflow.models.Student;
+import com.academyflow.services.GroupService;
+import javafx.util.StringConverter;
 
 public class PaymentController {
     @FXML private TableView<Payment> paymentTable;
@@ -19,77 +23,142 @@ public class PaymentController {
     @FXML private TableColumn<Payment, String> dueDateColumn;
     @FXML private TableColumn<Payment, String> statusColumn;
 
-    @FXML private TextField studentIdField;
+    @FXML private TableView<Payment> latePaymentTable;
+    @FXML private TableColumn<Payment, Number> lateStudentIdColumn;
+    @FXML private TableColumn<Payment, Number> lateAmountColumn;
+    @FXML private TableColumn<Payment, String> lateTypeColumn;
+    @FXML private TableColumn<Payment, String> lateDueDateColumn;
+    @FXML private TableColumn<Payment, String> lateStatusColumn;
+
+    @FXML private ComboBox<Group> groupComboBox;
+    @FXML private ComboBox<Student> studentComboBox;
+    @FXML private DatePicker paymentDatePicker;
     @FXML private TextField amountField;
     @FXML private ComboBox<PaymentType> typeComboBox;
     @FXML private ComboBox<PaymentStatus> statusComboBox;
     @FXML private TextField searchField;
 
     private final FinanceService financeService = new FinanceService();
+    private final GroupService groupService = new GroupService();
 
     @FXML
     public void initialize() {
-        studentIdColumn.setCellValueFactory(cellData -> cellData.getValue().studentIdProperty());
-        amountColumn.setCellValueFactory(cellData -> cellData.getValue().amountProperty());
-        typeColumn.setCellValueFactory(cellData -> cellData.getValue().paymentTypeProperty().asString());
-        dueDateColumn.setCellValueFactory(cellData -> cellData.getValue().dueDateProperty().asString());
-        statusColumn.setCellValueFactory(cellData -> cellData.getValue().statusProperty().asString());
+        setupTableColumns(paymentTable, studentIdColumn, amountColumn, typeColumn, dueDateColumn, statusColumn);
+        setupTableColumns(latePaymentTable, lateStudentIdColumn, lateAmountColumn, lateTypeColumn, lateDueDateColumn, lateStatusColumn);
 
         typeComboBox.setItems(FXCollections.observableArrayList(PaymentType.values()));
         statusComboBox.setItems(FXCollections.observableArrayList(PaymentStatus.values()));
 
+        setupSelectionLogic();
         setupSearch();
     }
 
-    private void setupSearch() {
-        FilteredList<Payment> filteredData = new FilteredList<>(financeService.getAllPayments(), p -> true);
+    private void setupTableColumns(TableView<Payment> table, TableColumn<Payment, Number> idCol, TableColumn<Payment, Number> amtCol,
+                                 TableColumn<Payment, String> typeCol, TableColumn<Payment, String> dateCol, TableColumn<Payment, String> statusCol) {
+        idCol.setCellValueFactory(cellData -> cellData.getValue().studentIdProperty());
+        amtCol.setCellValueFactory(cellData -> cellData.getValue().amountProperty());
+        typeCol.setCellValueFactory(cellData -> cellData.getValue().paymentTypeProperty().asString());
+        dateCol.setCellValueFactory(cellData -> cellData.getValue().dueDateProperty().asString());
+        statusCol.setCellValueFactory(cellData -> cellData.getValue().statusProperty().asString());
+    }
 
+    private void setupSelectionLogic() {
+        groupComboBox.setItems(groupService.getAllGroups());
+        groupComboBox.setConverter(new StringConverter<>() {
+            @Override public String toString(Group group) { return group == null ? "" : group.getName(); }
+            @Override public Group fromString(String string) { return null; }
+        });
+
+        groupComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                studentComboBox.setItems(groupService.getStudentsInGroup(newVal.getId()));
+            } else {
+                studentComboBox.setItems(FXCollections.observableArrayList());
+            }
+        });
+
+        studentComboBox.setConverter(new StringConverter<>() {
+            @Override public String toString(Student student) { return student == null ? "" : student.getFullName(); }
+            @Override public Student fromString(String string) { return null; }
+        });
+    }
+
+    private void setupSearch() {
+        FilteredList<Payment> allPayments = new FilteredList<>(financeService.getAllPayments(), p -> true);
+        
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
-            filteredData.setPredicate(payment -> {
-                if (newValue == null || newValue.isEmpty()) {
-                    return true;
-                }
+            allPayments.setPredicate(payment -> {
+                if (newValue == null || newValue.isEmpty()) return true;
                 String lowerCaseFilter = newValue.toLowerCase();
-                if (String.valueOf(payment.getStudentId()).contains(lowerCaseFilter)) {
-                    return true;
-                } else if (payment.getStatus().name().toLowerCase().contains(lowerCaseFilter)) {
-                    return true;
-                }
-                return false;
+                return String.valueOf(payment.getStudentId()).contains(lowerCaseFilter) || 
+                       payment.getStatus().name().toLowerCase().contains(lowerCaseFilter);
             });
         });
 
-        SortedList<Payment> sortedData = new SortedList<>(filteredData);
-        sortedData.comparatorProperty().bind(paymentTable.comparatorProperty());
-        paymentTable.setItems(sortedData);
+        FilteredList<Payment> generalPayments = new FilteredList<>(allPayments, p -> p.getStatus() != PaymentStatus.LATE);
+        FilteredList<Payment> latePayments = new FilteredList<>(allPayments, p -> p.getStatus() == PaymentStatus.LATE);
+
+        SortedList<Payment> sortedGeneral = new SortedList<>(generalPayments);
+        sortedGeneral.comparatorProperty().bind(paymentTable.comparatorProperty());
+        paymentTable.setItems(sortedGeneral);
+
+        SortedList<Payment> sortedLate = new SortedList<>(latePayments);
+        sortedLate.comparatorProperty().bind(latePaymentTable.comparatorProperty());
+        latePaymentTable.setItems(sortedLate);
     }
 
     @FXML
     public void handleRecord() {
         try {
-            int studentId = Integer.parseInt(studentIdField.getText());
-            double amount = Double.parseDouble(amountField.getText());
-            PaymentType type = typeComboBox.getValue();
-            PaymentStatus status = statusComboBox.getValue();
-
-            if (type == null || status == null) {
-                showAlert("Missing Selection", "Please select payment type and status.", Alert.AlertType.WARNING);
+            Student student = studentComboBox.getValue();
+            if (student == null) {
+                showAlert("Missing Selection", "Please select a student.", Alert.AlertType.WARNING);
                 return;
             }
 
-            Payment payment = new Payment(0, studentId, amount, type, LocalDate.now().plusDays(7), status);
+            double amount = Double.parseDouble(amountField.getText());
+            PaymentType type = typeComboBox.getValue();
+            PaymentStatus status = statusComboBox.getValue();
+            LocalDate date = paymentDatePicker.getValue();
+
+            if (type == null || status == null || date == null) {
+                showAlert("Missing Selection", "Please fill in all fields (amount, date, type, and status).", Alert.AlertType.WARNING);
+                return;
+            }
+
+            Payment payment = new Payment(0, student.getId(), amount, type, date, status);
             if (financeService.addPayment(payment)) {
                 setupSearch();
                 clearFields();
             }
         } catch (NumberFormatException e) {
-            showAlert("Invalid Input", "Please enter valid numeric values for ID and Amount.", Alert.AlertType.ERROR);
+            showAlert("Invalid Input", "Please enter a valid numeric value for Amount.", Alert.AlertType.ERROR);
+        }
+    }
+
+    @FXML
+    public void handleDelete() {
+        Payment selectedGeneral = paymentTable.getSelectionModel().getSelectedItem();
+        Payment selectedLate = latePaymentTable.getSelectionModel().getSelectedItem();
+
+        Payment toDelete = selectedGeneral != null ? selectedGeneral : selectedLate;
+
+        if (toDelete != null) {
+            if (financeService.deletePayment(toDelete.getId())) {
+                setupSearch();
+            } else {
+                showAlert("Error", "Failed to delete payment.", Alert.AlertType.ERROR);
+            }
+        } else {
+            showAlert("Selection Required", "Please select a payment to delete.", Alert.AlertType.WARNING);
         }
     }
 
     private void clearFields() {
-        studentIdField.clear();
+        groupComboBox.getSelectionModel().clearSelection();
+        studentComboBox.getSelectionModel().clearSelection();
         amountField.clear();
+        paymentDatePicker.setValue(null);
         typeComboBox.getSelectionModel().clearSelection();
         statusComboBox.getSelectionModel().clearSelection();
     }
