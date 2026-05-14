@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<HBox prefHeight="900.0" prefWidth="1440.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.academyflow.controllers.DashboardController" style="-fx-background-color: #0f172a;">
+    
+    <!-- Sidebar -->
+    <VBox styleClass="sidebar" spacing="10">
+        <padding>
+            <Insets top="30" bottom="30" />
+        </padding>
+        
+        <VBox alignment="CENTER" spacing="5" style="-fx-padding: 0 0 30 0;">
+            <Text text="AF" style="-fx-fill: #3b82f6; -fx-font-size: 32; -fx-font-weight: bold;" />
+            <Text text="Academy Flow" style="-fx-fill: white; -fx-font-size: 16; -fx-font-weight: 600;" />
+        </VBox>
+
+        <Button text=" Dashboard" onAction="#showOverview" styleClass="nav-button" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-chart-line" iconColor="#94a3b8" iconSize="18"/></graphic>
+        </Button>
+        <Button text=" Students" onAction="#showStudents" styleClass="nav-button" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-user-graduate" iconColor="#94a3b8" iconSize="18"/></graphic>
+        </Button>
+        <Button text=" Groups" onAction="#showGroups" styleClass="nav-button" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-users" iconColor="#94a3b8" iconSize="18"/></graphic>
+        </Button>
+        <Button text=" Payments" onAction="#showPayments" styleClass="nav-button" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-money-bill-wave" iconColor="#94a3b8" iconSize="18"/></graphic>
+        </Button>
+        <Button text=" Attendance" onAction="#showAttendance" styleClass="nav-button" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-calendar-check" iconColor="#94a3b8" iconSize="18"/></graphic>
+        </Button>
+        
+        <Region VBox.vgrow="ALWAYS" />
+        
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
+            <HBox alignment="CENTER" spacing="10">
+                <FontIcon iconLiteral="fas-user-circle" iconColor="#3b82f6" iconSize="24" />
+                <Label fx:id="usernameLabel" text="Admin User" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+            </HBox>
+            <Button text="Logout" onAction="#handleLogout" styleClass="login-button" maxWidth="Infinity" style="-fx-background-color: #1e293b; -fx-border-color: #334155;">
+                <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconColor="white" iconSize="14"/></graphic>
+            </Button>
+        </VBox>
+    </VBox>
+
+    <!-- Main Content Area -->
+    <VBox HBox.hgrow="ALWAYS" spacing="0">
+        <!-- Top Header -->
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: rgba(30, 41, 59, 0.5); -fx-padding: 15 30; -fx-border-color: rgba(255,255,255,0.05); -fx-border-width: 0 0 1 0;">
+            <VBox>
+                <Label text="System Overview" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;" />
+                <Label text="Welcome back to your academy dashboard" style="-fx-text-fill: #64748b; -fx-font-size: 12;" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox spacing="15" alignment="CENTER">
+                 <Button text="Refresh" onAction="#handleRefresh" styleClass="login-button" style="-fx-background-color: #3b82f6; -fx-font-size: 12;" />
+                 <Button style="-fx-background-color: transparent; -fx-cursor: hand;">
+                     <graphic><FontIcon iconLiteral="fas-bell" iconColor="#94a3b8" iconSize="18"/></graphic>
+                 </Button>
+                 <Button style="-fx-background-color: transparent; -fx-cursor: hand;">
+                     <graphic><FontIcon iconLiteral="fas-cog" iconColor="#94a3b8" iconSize="18"/></graphic>
+                 </Button>
+            </HBox>
+        </HBox>
+
+        <VBox spacing="25" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="25" left="30" right="30" bottom="25" />
+            </padding>
+            
+            <!-- Stats Cards -->
+            <HBox spacing="25">
+                <VBox styleClass="stats-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Total Students" styleClass="stats-label" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <FontIcon iconLiteral="fas-user-graduate" iconColor="#3b82f6" iconSize="20" opacity="0.5" />
+                    </HBox>
+                    <Label fx:id="totalStudentsLabel" text="1,284" styleClass="stats-value" />
+                </VBox>
+                
+                <VBox styleClass="stats-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Active Groups" styleClass="stats-label" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <FontIcon iconLiteral="fas-users" iconColor="#8b5cf6" iconSize="20" opacity="0.5" />
+                    </HBox>
+                    <Label fx:id="activeGroupsLabel" text="42" styleClass="stats-value" />
+                </VBox>
+
+                <VBox styleClass="stats-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Monthly Revenue" styleClass="stats-label" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <FontIcon iconLiteral="fas-money-bill-wave" iconColor="#f59e0b" iconSize="20" opacity="0.5" />
+                    </HBox>
+                    <Label fx:id="revenueLabel" text="\$12,450.00" styleClass="stats-value" />
+                </VBox>
+            </HBox>
+            
+            <!-- Content Area -->
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;" />
+        </VBox>
+    </VBox>
+</HBox>

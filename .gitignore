@@ -1,0 +1,11 @@
+target/
+.idea/
+target/
+.idea/
+*.log
+*.db
+.settings/
+.project
+.classpath
+bin/
+.vscode/

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="25" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.academyflow.controllers.OverviewController" style="-fx-background-color: transparent;">
+    
+    <HBox spacing="25" VBox.vgrow="ALWAYS">
+        <!-- Revenue Chart -->
+        <VBox styleClass="stats-card" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <FontIcon iconLiteral="fas-chart-area" iconColor="#3b82f6" iconSize="18" />
+                <Label text="Revenue Flow (Last 6 Months)" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+            </HBox>
+            <LineChart fx:id="revenueChart" legendVisible="false" animated="false" style="-fx-background-color: transparent;" verticalGridLinesVisible="false">
+                <xAxis><CategoryAxis tickLabelFill="#94a3b8" /></xAxis>
+                <yAxis><NumberAxis tickLabelFill="#94a3b8" /></yAxis>
+            </LineChart>
+        </VBox>
+        
+        <!-- Student Growth Chart -->
+        <VBox styleClass="stats-card" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <FontIcon iconLiteral="fas-chart-bar" iconColor="#8b5cf6" iconSize="18" />
+                <Label text="Student Growth" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+            </HBox>
+            <BarChart fx:id="studentChart" legendVisible="false" animated="false" style="-fx-background-color: transparent;" verticalGridLinesVisible="false">
+                <xAxis><CategoryAxis tickLabelFill="#94a3b8" /></xAxis>
+                <yAxis><NumberAxis tickLabelFill="#94a3b8" /></yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="25">
+        <!-- Recent Activities / Notifications -->
+        <VBox styleClass="stats-card" prefWidth="400">
+            <Label text="System Health &amp; Threads" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 0 0 15 0;" />
+            <VBox spacing="10">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-check-circle" iconColor="#10b981" iconSize="14" />
+                    <Label text="Database: SQLite Connected" style="-fx-text-fill: #94a3b8; -fx-font-size: 12;" />
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-check-circle" iconColor="#10b981" iconSize="14" />
+                    <Label text="Socket Server: Port 12345 Active" style="-fx-text-fill: #94a3b8; -fx-font-size: 12;" />
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-sync-alt" iconColor="#3b82f6" iconSize="14" />
+                    <Label text="Heuristics Engine: Rebalancing..." style="-fx-text-fill: #94a3b8; -fx-font-size: 12;" />
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <!-- Quick Links -->
+        <VBox styleClass="stats-card" HBox.hgrow="ALWAYS">
+            <Label text="Quick Actions" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 0 0 15 0;" />
+            <HBox spacing="15">
+                <Button text="New Student" onAction="#handleNewStudent" styleClass="login-button" style="-fx-background-color: #3b82f6; -fx-font-size: 12;" />
+                <Button text="Record Payment" onAction="#handleRecordPayment" styleClass="login-button" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-font-size: 12;" />
+                <Button text="Export Report" onAction="#handleExportReport" styleClass="login-button" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-font-size: 12;" />
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>
